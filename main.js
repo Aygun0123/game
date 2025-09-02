@@ -6,11 +6,11 @@ function playGame() {
   let hiddenWord = Array(randomWord.length).fill("_");
 
   let lives = 5;
+  let guessedLetters = []; 
 
- 
   while (lives > 0 && hiddenWord.includes("_")) {
     let guess = prompt(
-      `Word: ${hiddenWord.join(" ")}\nLives left: ${lives}\nEnter a letter:`
+      `Word: ${hiddenWord.join(" ")}\nLives left: ${lives}\nGuessed letters: ${guessedLetters.join(", ")}\nEnter a letter:`
     );
 
     if (!guess) {
@@ -19,6 +19,13 @@ function playGame() {
     }
 
     guess = guess.toLowerCase();
+
+    if (guessedLetters.includes(guess)) {
+      alert("You already guessed this letter! Try another one.");
+      continue;
+    }
+
+    guessedLetters.push(guess);
 
     if (randomWord.includes(guess)) {
   
